@@ -21,6 +21,7 @@
   "build": {
     "appId": "com.prototype.relay",
     "productName": "Relay",
+    "icon": "renderer/relay.png",
     "files": [
       "main.js",
       "preload.js",
