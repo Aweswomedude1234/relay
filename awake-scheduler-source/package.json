@@ -1,0 +1,49 @@
+{
+  "name": "relay",
+  "productName": "Relay",
+  "version": "1.0.0",
+  "description": "Keeps the computer awake while a task runs, and schedules prompts to Claude Code at a chosen time.",
+  "main": "main.js",
+  "author": "Prototype",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.js",
+    "build:mac": "electron-builder --mac",
+    "build:win": "electron-builder --win",
+    "build:linux": "electron-builder --linux",
+    "pack:dir": "electron-builder --dir"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.prototype.relay",
+    "productName": "Relay",
+    "files": [
+      "main.js",
+      "preload.js",
+      "lib/**/*",
+      "platform/**/*",
+      "renderer/**/*"
+    ],
+    "mac": {
+      "category": "public.app-category.developer-tools",
+      "target": [
+        { "target": "dmg", "arch": ["arm64", "x64"] },
+        { "target": "zip", "arch": ["arm64", "x64"] }
+      ]
+    },
+    "win": {
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ]
+    },
+    "linux": {
+      "target": ["AppImage"],
+      "category": "Utility"
+    }
+  }
+}

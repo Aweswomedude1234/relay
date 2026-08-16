@@ -1,0 +1,16 @@
+# Ignore the website landing page and site assets
+awake-scheduler-landing.html
+relay.png
+
+# Ignore renderer (website) assets in the source app
+awake-scheduler-source/renderer/
+awake-scheduler-source/relay.png
+
+# Node modules and build artifacts
+/node_modules/
+/awake-scheduler-source/node_modules/
+/dist/
+/build/
+
+# OS files
+.DS_Store
